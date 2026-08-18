@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="admin-page">
+
+<div class="admin-shell">
+    <aside class="admin-sidebar">
+        <div>
+            <p class="admin-kicker">GYM NBA</p>
+            <h1>Administrador</h1>
+        </div>
+
+        <nav class="admin-nav" aria-label="Secciones del panel">
+            <a href="#clientes">Clientes</a>
+            <a href="#turnos">Turnos</a>
+            <a href="#inscripciones">Inscripciones</a>
+            <a href="#pagos">Pagos</a>
+        </nav>
+
+        <button onclick="volverLogin()" class="btn-volver">Volver al login</button>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <div>
+                <p class="admin-kicker">Panel de control</p>
+                <h2>Gestion del gimnasio</h2>
+            </div>
+            <button onclick="cargarClientes(); cargarTurnos(); cargarSelectClientes(); cargarSelectTurnos();" class="btn-secondary">Actualizar datos</button>
+        </header>
+
+        <section id="clientes" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <p class="admin-kicker">Socios</p>
+                    <h3>Gestion de clientes</h3>
+                </div>
+            </div>
+
+            <div class="admin-grid">
+                <article class="admin-card">
+                    <h4>Agregar cliente</h4>
+                    <div class="form-grid">
+                        <input type="text" id="nombreCliente" placeholder="Nombre">
+                        <input type="text" id="dniCliente" placeholder="DNI">
+                        <select id="categoria">
+                            <option value="A">Especial</option>
+                            <option value="B">Asiduo</option>
+                            <option value="C">Normal</option>
+                        </select>
+                    </div>
+                    <button onclick="agregarCliente()">Agregar cliente</button>
+                </article>
+
+                <article class="admin-card">
+                    <h4>Modificar cliente</h4>
+                    <div class="form-grid">
+                        <input type="text" id="dniModificar" placeholder="DNI del cliente">
+                        <input type="text" id="nombreModificar" placeholder="Nuevo nombre">
+                        <select id="categoriaModificar">
+                            <option value="A">Especial</option>
+                            <option value="B">Asiduo</option>
+                            <option value="C">Normal</option>
+                        </select>
+                    </div>
+                    <button onclick="modificarCliente()">Modificar cliente</button>
+                </article>
+            </div>
+
+            <div class="admin-toolbar">
+                <input type="text" id="buscarDni" placeholder="Buscar por DNI">
+                <button onclick="buscarCliente()" class="btn-secondary">Buscar</button>
+                <button onclick="cargarClientes()" class="btn-secondary">Mostrar todos</button>
+                <select onchange="filtrarCategoria(this.value)">
+                    <option value="Todas">Todas las categorias</option>
+                    <option value="A">A - Especial</option>
+                    <option value="B">B - Asiduo</option>
+                    <option value="C">C - Normal</option>
+                </select>
+            </div>
+
+            <div id="listaClientes" class="list-panel"></div>
+
+            <div class="danger-zone">
+                <div>
+                    <h4>Eliminar clientes inactivos</h4>
+                    <p>Quita del sistema todos los clientes dados de baja.</p>
+                    <p id="resultadoBorrado"></p>
+                </div>
+                <button onclick="eliminarInactivos()" class="btn-danger">Borrar inactivos</button>
+            </div>
+        </section>
+
+        <section id="turnos" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <p class="admin-kicker">Agenda</p>
+                    <h3>Turnos y actividades</h3>
+                </div>
+            </div>
+
+            <article class="admin-card">
+                <h4>Crear turno</h4>
+                <div class="form-grid four-cols">
+                    <input type="date" id="fechaTurno">
+                    <input type="time" id="horaTurno">
+                    <input type="number" id="cupoTurno" placeholder="Cupo">
+                    <input type="text" id="descripcionTurno" placeholder="Descripcion de la actividad">
+                </div>
+                <button onclick="crearTurno()">Crear turno</button>
+            </article>
+
+            <div id="listaTurnos" class="list-panel turnos-list"></div>
+        </section>
+
+        <section id="inscripciones" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <p class="admin-kicker">Asistencia</p>
+                    <h3>Inscripciones</h3>
+                </div>
+            </div>
+
+            <div class="admin-grid">
+                <article class="admin-card">
+                    <h4>Inscribir cliente a turno</h4>
+                    <div class="form-grid">
+                        <select id="clienteSelect"></select>
+                        <select id="turnoSelect"></select>
+                    </div>
+                    <button onclick="inscribirCliente()">Inscribir</button>
+                </article>
+
+                <article class="admin-card">
+                    <h4>Clientes anotados por periodo</h4>
+                    <div class="form-grid">
+                        <input type="date" id="desdeInscripciones">
+                        <input type="date" id="hastaInscripciones">
+                    </div>
+                    <button onclick="calcularInscripcionesPeriodo()">Calcular</button>
+                    <p id="resultadoInscripciones" class="result-text"></p>
+                </article>
+            </div>
+        </section>
+
+        <section id="pagos" class="admin-section">
+            <div class="section-heading">
+                <div>
+                    <p class="admin-kicker">Caja</p>
+                    <h3>Pagos e ingresos</h3>
+                </div>
+            </div>
+
+            <div class="admin-grid">
+                <article class="admin-card">
+                    <h4>Registrar pago</h4>
+                    <input type="text" id="dniPago" placeholder="DNI del cliente">
+                    <button onclick="registrarPago()">Registrar pago</button>
+                </article>
+
+                <article class="admin-card">
+                    <h4>Recaudacion por periodo</h4>
+                    <div class="form-grid">
+                        <input type="date" id="fechaDesde">
+                        <input type="date" id="fechaHasta">
+                    </div>
+                    <button onclick="verIngresos()">Calcular</button>
+                    <div id="resultadoIngresos" class="result-text"></div>
+                </article>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/admin.js"></script>
+</body>
+</html>

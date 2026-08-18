@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Cliente</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="client-page">
+
+<main class="client-shell">
+    <header class="client-hero">
+        <div>
+            <p class="client-kicker">GYM NBA</p>
+            <h1>Mi entrenamiento</h1>
+            <p class="client-subtitle">Consulta tus turnos disponibles y revisa el estado de tu cuota.</p>
+        </div>
+        <button onclick="volverLogin()" class="client-logout">Volver al login</button>
+    </header>
+
+    <section class="client-summary">
+        <article class="client-status-card">
+            <div>
+                <p class="client-kicker">Cuota</p>
+                <h2>Estado actual</h2>
+            </div>
+            <div id="estadoCuota" class="quota-status"></div>
+        </article>
+
+        <article class="client-info-card">
+            <p class="client-kicker">Acceso</p>
+            <h2>Panel cliente</h2>
+            <p>Los turnos se actualizan con los cupos disponibles del gimnasio.</p>
+        </article>
+    </section>
+
+    <section class="client-section">
+        <div class="client-section-header">
+            <div>
+                <p class="client-kicker">Agenda</p>
+                <h2>Turnos disponibles</h2>
+            </div>
+            <button onclick="cargarTurnosCliente(); cargarEstadoCuota();" class="client-refresh">Actualizar</button>
+        </div>
+
+        <div id="turnosDisponibles" class="client-turns-grid"></div>
+    </section>
+</main>
+
+<script src="../js/cliente.js"></script>
+</body>
+</html>
